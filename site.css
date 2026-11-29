@@ -657,3 +657,19 @@ main img:not([src*="logo"]):not([src*="wordmark"]) { outline: 1px solid oklch(0 
   .live-seg, .live-reset { display: none; }
 }
 @media (prefers-reduced-motion: reduce) { .live-frame { transition: none; } }
+
+/* Accueil : entrée animée du hero (sans JavaScript, coupée si « réduire les animations ») */
+@media (prefers-reduced-motion: no-preference) {
+  .hero h1 .h1-a { display: inline-block; animation: heroUp 0.7s var(--ease-out) both; }
+  .hero h1 .h1-plus { animation: heroStamp 0.55s var(--ease-out) 0.45s both; }
+  .hero .lead { animation: heroUp 0.7s var(--ease-out) 0.3s both; }
+  .hero .actions { animation: heroUp 0.7s var(--ease-out) 0.45s both; }
+  .hero .tag-free { animation: heroTag 0.6s var(--ease-out) 0.9s both; }
+  .hero-phones .hp-back { animation: heroBack 0.9s var(--ease-out) 0.2s both; }
+  .hero-phones .hp-front { animation: heroFront 0.9s var(--ease-out) 0.4s both; }
+  @keyframes heroUp { from { opacity: 0; translate: 0 22px; } }
+  @keyframes heroStamp { from { opacity: 0; scale: 1.35; rotate: 4deg; } 60% { opacity: 1; } }
+  @keyframes heroTag { from { opacity: 0; translate: 0 14px; rotate: calc(var(--r, 0deg) - 6deg); } }
+  @keyframes heroBack { from { opacity: 0; translate: -48px 8%; rotate: calc(var(--r, 0deg) - 8deg); } }
+  @keyframes heroFront { from { opacity: 0; translate: 48px 4%; rotate: calc(var(--r, 0deg) + 8deg); } }
+}
