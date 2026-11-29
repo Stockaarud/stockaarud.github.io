@@ -41,6 +41,38 @@
     store.set("produits", new Map(Object.entries(seed.produits)));
     const mv = new Map();
     seed.mouvements.forEach((m, i) => mv.set("demo-" + i.toString(36), { lieu: "principal", ...m, t: m.t + shift, ...(m.peremption ? { peremption: shiftIso(m.peremption, shift) } : {}) }));
+    /* Passages d'exemple, avec le détail facultatif (genre, âge, quartier pour la maraude) */
+    if (cf.main && ![...mv.values()].some((m) => m.type === "passage")) {
+      const A = cf.main.activites || [], mar = (A.find((x) => /maraude/i.test(x.nom)) || {}).id;
+      cf.main.terrain = { ...(cf.main.terrain || {}), passages: true };
+      cf.main.passCats = cf.main.passCats || [
+        { id: "genre", nom: "Genre", vals: ["Homme", "Femme", "Non-binaire", "Ne sait pas"], acts: [] },
+        { id: "age", nom: "Âge", vals: ["Moins de 18 ans", "18-25 ans", "26-40 ans", "41-60 ans", "Plus de 60 ans"], acts: [] },
+        { id: "quartier", nom: "Quartier", vals: ["Belsunce", "Noailles", "La Plaine", "Saint-Mauront", "Félix-Pyat"], acts: mar ? [mar] : [] }];
+      store.set("config", new Map(Object.entries(cf)));
+      let x = 7; const rnd = () => ((x = (x * 9301 + 49297) % 233280) / 233280);
+      const pick = (w) => { let r = rnd() * w.reduce((a, b) => a + b, 0); for (let i = 0; i < w.length; i++) { r -= w[i]; if (r < 0) return i; } return w.length - 1; };
+      const t0 = startOfDay(Date.now());
+      for (let d = 1; d <= 460; d++) {
+        const day = new Date(t0 - d * DAY), dow = day.getDay(), iso = new Date(day.getTime() - day.getTimezoneOffset() * 6e4).toISOString().slice(0, 10);
+        A.forEach((ac, k) => {
+          if (/festif/i.test(ac.nom) && dow !== 6) return; if (dow === 0 && !/maraude/i.test(ac.nom)) return;
+          const n = Math.round((/accueil/i.test(ac.nom) ? 26 : /maraude/i.test(ac.nom) ? 14 : /festif/i.test(ac.nom) ? 40 : 9) * (0.7 + rnd() * 0.6) * (d > 365 ? 0.85 : 1) * (1 + 0.15 * Math.cos((day.getMonth() - 6) / 6 * Math.PI)));
+          const cx = {};
+          for (let i = 0; i < n; i++) {
+            const p = [];
+            const q = ac.id === mar && rnd() < 0.9 ? pick([30, 25, 15, 18, 12]) : -1;
+            /* Noailles et La Plaine : un peu plus de femmes, pour que le croisement montre quelque chose */
+            if (rnd() < 0.7) p.push(["age", ["Moins de 18 ans", "18-25 ans", "26-40 ans", "41-60 ans", "Plus de 60 ans"][pick(/festif/i.test(ac.nom) ? [4, 45, 40, 10, 1] : [1, 12, 42, 38, 7])]]);
+            if (rnd() < 0.85) p.push(["genre", ["Homme", "Femme", "Non-binaire", "Ne sait pas"][pick(q === 1 || q === 2 ? [52, 42, 3, 3] : [72, 22, 3, 3])]]);
+            if (q >= 0) p.push(["quartier", ["Belsunce", "Noailles", "La Plaine", "Saint-Mauront", "Félix-Pyat"][q]]);
+            const key = p.sort((x, y) => (x[0] < y[0] ? -1 : 1)).map((x) => x[0] + "=" + x[1]).join("|");
+            if (key) cx[key] = (cx[key] || 0) + 1;
+          }
+          mv.set("pas-demo-" + iso + "-" + k, { t: day.getTime() + 1000, type: "passage", activite: ac.id, qte: n, jour: iso, lieu: "principal", cx });
+        });
+      }
+    }
     store.set("mouvements", mv);
     const cm = new Map(); Object.entries(seed.commandes || {}).forEach(([id, c]) => cm.set(id, { ...c, t: c.t + shift }));
     store.set("commandes", cm);
