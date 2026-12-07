@@ -471,6 +471,11 @@ html { scroll-padding-top: calc(var(--space-3xl) + var(--space-lg)); }
 .hero-phones .hp-back { justify-self: start; translate: 0 8%; }
 .hero-phones .hp-front { justify-self: end; z-index: 1; box-shadow: 8px 8px 0 var(--color-ink); }
 .hero-phones .shot img { display: block; width: 100%; height: auto; aspect-ratio: 390 / 844; object-fit: cover; object-position: top; }
+@media (min-width: 60.01rem) {
+  .hero .container { grid-template-columns: minmax(0, 6fr) minmax(0, 5fr); gap: var(--space-2xl); }
+  .hero-visual.hero-phones { justify-self: center; width: min(100%, 560px); }
+  .hero-phones > .shot { width: min(62%, 330px); }
+}
 
 .band { padding-block: var(--section-gap); margin-top: var(--section-gap); }
 .band--light { background: var(--color-paper-3); color: var(--color-ink); }
