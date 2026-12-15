@@ -659,8 +659,10 @@ main img:not([src*="logo"]):not([src*="wordmark"]) { outline: 1px solid oklch(0 
   .live-frame { display: none; }
   .live-open { display: inline-flex; }
   .live-cover::after { content: ""; position: absolute; inset: 0; background: linear-gradient(transparent 45%, color-mix(in oklab, var(--color-ink) 55%, transparent)); }
-  .live-seg, .live-reset { display: none; }
+  .live-seg, .live-reset, .live-big { display: none; }
+  .live-full { display: inline-flex; align-items: center; min-height: 48px; padding: 0 var(--space-md); background: var(--color-ink); color: var(--color-paper-3); text-decoration: none; box-shadow: 4px 4px 0 var(--color-accent, #e7b008); }
 }
+@media (min-width: 900px) { .live-small { display: none; } }
 @media (prefers-reduced-motion: reduce) { .live-frame { transition: none; } }
 
 /* Accueil : entrée animée du hero (sans JavaScript, coupée si « réduire les animations ») */
