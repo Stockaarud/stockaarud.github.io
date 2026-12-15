@@ -573,7 +573,7 @@ button.sch-node{cursor:pointer}button.sch-node[aria-pressed="true"]{border-color
 .sch-brs.multi .sch-br{position:relative}
 .sch-brs.multi .sch-br::before{content:"";position:absolute;top:0;left:-9px;right:-9px;height:2px;background:var(--muted)}
 .sch-brs.multi .sch-br:first-child::before{left:50%}.sch-brs.multi .sch-br:last-child::before{right:50%}
-.sch-br{display:flex;flex-direction:column;align-items:center;min-width:150px}
+.sch-br{display:flex;flex-direction:column;align-items:center;min-width:150px}.sch-dep{display:none;font-style:normal}@media (max-width:640px){.schema{width:auto}.sch-brs.multi{flex-direction:column;align-items:center;gap:4px}.sch-brs.multi .sch-br::before{display:none}.sch-brs.multi .sch-br+.sch-br{margin-top:10px;padding-top:12px;border-top:1px dashed var(--line);align-self:stretch}.sch-dep{display:inline}}
 .sch-acts{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;max-width:260px}
 .sch-act{display:inline-flex;align-items:center;border:1px solid var(--line);background:var(--surface);border-radius:999px;padding:5px 10px;font-size:13px}
 @media (prefers-reduced-motion:no-preference){details.cat>summary::after{transition:transform .2s}details.cat.op[open]>.grid{animation:fadeUp .2s ease both}}
@@ -3214,7 +3214,7 @@ function schemaStocks(clickable){
   if(inter.length)h+='<div class="sch-ln stub"></div>';
   h+='<div class="sch-brs'+(inter.length?' multi':'')+'">';
   h+='<div class="sch-br"><div class="sch-ln"><span>sorties</span></div>'+chips(actsOf(P.id))+'</div>';
-  for(const l of inter)h+='<div class="sch-br"><div class="sch-ln"><span>réassort</span></div>'+node(l,"inter")+'<div class="sch-ln"><span>sorties</span></div>'+chips(actsOf(l.id))+'</div>';
+  for(const l of inter)h+='<div class="sch-br"><div class="sch-ln"><span>réassort<i class="sch-dep"> depuis '+esc(P.nom||"le stock principal")+'</i></span></div>'+node(l,"inter")+'<div class="sch-ln"><span>sorties</span></div>'+chips(actsOf(l.id))+'</div>';
   h+='</div></div></div>';
   return h;
 }
@@ -3236,7 +3236,7 @@ function tabBord(st0){
   const LL=lieux();if(S.vueLieu&&!LL.some(l=>l.id===S.vueLieu))S.vueLieu=null;
   const VL=LL.length>1?S.vueLieu:null,st=VL?computeStats(VL):st0,used=VL&&VL!==(principal()||{}).id?usedAt(VL):null;
   let top="";
-  if(LL.length>1){top='<div class="panel" style="margin-top:10px"><button class="btn small pbtn" data-act="schemaExp">'+SHARE_ICO+'Exporter le schéma</button><div class="row" style="justify-content:space-between"><h2>Tes stocks</h2><div class="seg" role="group" aria-label="Stock affiché"><button data-act="vueLieu" data-id="" aria-pressed="'+(!VL)+'">Tout</button>'+LL.map(l=>'<button data-act="vueLieu" data-id="'+esc(l.id)+'" aria-pressed="'+(VL===l.id)+'">'+esc(l.nom)+'</button>').join("")+'</div></div><p class="note">Touche un stock dans le schéma pour afficher son état. « Tout » additionne tous les stocks.</p>'+schemaStocks(true)+'</div>'
+  if(LL.length>1){top='<div class="panel" style="margin-top:10px"><button class="btn small pbtn" data-act="schemaExp">'+SHARE_ICO+'Exporter le schéma</button><div class="row" style="justify-content:space-between"><h2>Tes stocks</h2>'+(LL.length>2?'<select id="vueLieuSel" aria-label="Stock affiché" style="width:auto;min-width:13em;max-width:100%"><option value="">Tous les stocks</option>'+LL.map(l=>'<option value="'+esc(l.id)+'"'+(VL===l.id?' selected':'')+'>'+esc(l.nom)+'</option>').join("")+'</select>':'<div class="seg" role="group" aria-label="Stock affiché"><button data-act="vueLieu" data-id="" aria-pressed="'+(!VL)+'">Tout</button>'+LL.map(l=>'<button data-act="vueLieu" data-id="'+esc(l.id)+'" aria-pressed="'+(VL===l.id)+'">'+esc(l.nom)+'</button>').join("")+'</div>')+'</div><p class="note">Touche un stock dans le schéma pour afficher son état. '+(LL.length>2?'« Tous les stocks »':'« Tout »')+' additionne tous les stocks.</p>'+schemaStocks(true)+'</div>'
     +(VL?'<p class="note" style="margin-top:10px">Affichage : <b>'+esc(lieuNom(VL))+'</b> ('+lieuKind(LL.find(l=>l.id===VL)).toLowerCase()+')'+(used?" : son stock, sa consommation et le réassort à prévoir depuis le stock central.":" : son stock, et ce qui en sort (activités et réassort des stocks intermédiaires).")+'</p>':'')}
   const ps=prodsActifs().filter(p=>!used||used.has(p.id));
   if(!ps.length)return top+'<div class="empty">'+(used?"Aucun matériel n\'est encore passé par ce stock.":"Aucun produit actif. Va dans Réglages pour activer le matériel depuis la base RdR, ou charge des données d\'exemple pour tester.")+'</div>';
@@ -4093,6 +4093,7 @@ document.addEventListener("change",async e=>{
   if(t.classList&&t.classList.contains("kitf")){await saveConfig({kits:kitsFromForm()});savedHint()}
   if(t.id==="bpPct"){S.bp.pct=num(t.value,0);render()}if(t.id==="bpTr"){S.bp.trend=t.checked;render()}if(/^bpC-/.test(t.id)){S.bp.cat=S.bp.cat||{};S.bp.cat[t.id.slice(4)]=num(t.value,0);render()}
   if(t.id==="xR"){S.xr=t.value;if(S.xc===t.value)S.xc="aucune";render()}if(t.id==="xC"){S.xc=t.value;render()}if(t.id==="xM"){S.xm=t.value;render()}
+  if(t.id==="vueLieuSel"){S.vueLieu=t.value||null;render();return}
   if(t.id==="pvProd"){S.prev.prod=t.value;S.prev.ov=null;render()}
   if(t.id&&t.id.startsWith("fr-")){const fid=t.id.slice(3);const F=(cfg().fournisseurs||[]).map(f=>f.id===fid?{...f,nom:val("fn-"+f.id)||f.nom,delai:num(val("fd-"+f.id),7),rythme:t.value,n:f.n||2,ancre:f.ancre||today(),jour:f.jour||1}:f);await saveConfig({fournisseurs:F})}
   if(t.id==="pvD"||t.id==="pvAuto"||(t.id==="pvQ"&&!pvQT)){const PV=PVS.pv,sim=PV&&PV.sim;if(sim){const div=PV.div;const ov=S.prev.ov||{};ov.q=Math.max(0,num(val("pvQ")))*div;const dd=val("pvD");ov.d=dd?Math.max(0,Math.min(H_PREV-1,Math.round((new Date(dd+"T12:00")-new Date(today()+"T12:00"))/DAY))):0;ov.auto=document.getElementById("pvAuto").checked;ov.prod=S.prev.prod;S.prev.ov=ov;render()}}
