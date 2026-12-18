@@ -680,3 +680,30 @@ main img:not([src*="logo"]):not([src*="wordmark"]) { outline: 1px solid oklch(0 
   @keyframes heroBack { from { opacity: 0; translate: -48px 8%; rotate: calc(var(--r, 0deg) - 8deg); } }
   @keyframes heroFront { from { opacity: 0; translate: 48px 4%; rotate: calc(var(--r, 0deg) + 8deg); } }
 }
+
+/* Deux rôles, côte à côte */
+.roles { display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); align-items: stretch; gap: var(--space-md); margin-block: var(--space-lg) var(--space-2xl); }
+.role { padding: var(--space-xl); rotate: var(--r, 0deg); }
+.role-k { margin: 0; font-weight: 700; font-size: 0.95rem; letter-spacing: 0.04em; text-transform: uppercase; opacity: 0.85; }
+.role-t { margin: var(--space-2xs) 0 var(--space-md); font-family: var(--font-display); font-stretch: 62%; font-weight: 800; text-transform: uppercase; font-size: clamp(2rem, 2vw + 1rem, 3rem); line-height: 1; }
+.role-l { margin: 0; padding-left: 1.2em; display: grid; gap: var(--space-xs); line-height: 1.4; }
+.role-arrow { align-self: center; margin: 0; text-align: center; font-weight: 700; font-size: 0.95rem; white-space: nowrap; }
+.role-arrow span { display: block; font-size: 2.4rem; line-height: 1; }
+@media (max-width: 760px) {
+  .roles { grid-template-columns: minmax(0, 1fr); }
+  .role-arrow span { rotate: 90deg; display: inline-block; font-size: 1.8rem; vertical-align: middle; margin-right: var(--space-xs); }
+}
+/* Légendes des deux téléphones du haut */
+.hero-phones > .shot { position: relative; }
+.hp-cap { position: absolute; z-index: 2; top: -0.9rem; left: 50%; translate: -50% 0; background: var(--color-ink); color: var(--color-paper-3); font-weight: 700; font-size: 0.85rem; padding: 0.3rem 0.7rem; white-space: nowrap; box-shadow: 3px 3px 0 var(--color-accent); }
+@media (min-width: 1000px) { .hero-visual.hero-phones { width: min(100%, 640px); } .hero-phones > .shot { width: min(60%, 360px); } }
+/* Tableau « Qui peut faire quoi » sur téléphone */
+@media (max-width: 600px) {
+  #roles .table thead th:nth-child(n+2) { font-size: 0.75rem; }
+  #roles .table td:first-child { width: 58%; }
+  #roles .table td:nth-child(n+2), #roles .table th:nth-child(n+2) { text-align: center; padding-inline: 4px; }
+}
+.hp-back .hp-cap { left: 4px; translate: 0 0; }
+.hp-front .hp-cap { left: auto; right: 4px; translate: 0 0; }
+@media (max-width: 600px) { .hp-cap { font-size: 0.72rem; padding: 0.25rem 0.5rem; } }
+@media (max-width: 600px) { .hp-back .hp-cap { left: -14px; } }
