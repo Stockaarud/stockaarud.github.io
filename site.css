@@ -867,7 +867,9 @@ main img:not([src*="logo"]):not([src*="wordmark"]) { outline: 1px solid oklch(0 
   .story { grid-template-columns: minmax(0, 1fr); gap: 0; margin-top: var(--space-lg); }
   .story-stage { top: 0; z-index: 2; width: min(100%, 46vh * 1.25); margin-inline: auto; background: var(--color-paper); padding-top: 2vh; box-shadow: 0 10px 14px -10px oklch(18% 0.01 60 / .35); }
   .beat h3 { font-size: 2rem; } .beat p { font-size: var(--text-md); } .beat-n { font-size: 2.6rem; }
-  .beat { min-height: 56vh; align-items: flex-end; padding-bottom: 5vh; }
+  .beat { min-height: 44vh; align-items: flex-start; padding-top: var(--space-lg); }
+  .beat:first-child { min-height: 44vh; }
+  .beat:last-child { min-height: 50vh; }
   .trois { grid-template-columns: minmax(0, 1fr); gap: var(--space-md); }
   .trois .flyer { min-height: 0; padding: var(--space-lg); gap: var(--space-sm); }
   .trois .flyer b { font-size: 2rem; }

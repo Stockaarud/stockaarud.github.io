@@ -321,7 +321,7 @@ document.querySelectorAll('form[data-endpoint]').forEach((form) => {
   const watch = () => {
     if (io) io.disconnect();
     const small = matchMedia('(max-width: 899px)').matches;
-    io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) set(beats.indexOf(e.target)); }), { rootMargin: small ? '-72% 0px -26% 0px' : '-48% 0px -50% 0px' });
+    io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) set(beats.indexOf(e.target)); }), { rootMargin: small ? '-56% 0px -43% 0px' : '-48% 0px -50% 0px' });
     beats.forEach((b) => io.observe(b));
   };
   watch(); matchMedia('(max-width: 899px)').addEventListener('change', watch);
