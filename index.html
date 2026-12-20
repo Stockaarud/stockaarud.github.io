@@ -139,27 +139,25 @@
         <p class="lead">Ce que note l’équipe, ce que voit le responsable stock, en cinq temps.</p>
       </div>
       <div class="story">
-        <div class="story-stage" data-step="4" aria-hidden="true">
+        <div class="story-stage st-home" data-step="4" aria-hidden="true">
           <span class="st-sign st-four">Fournisseur</span>
-          <svg class="st-fleches" viewBox="0 0 100 80"><defs><marker id="fl" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z"/></marker></defs><path class="f1" d="M47 30C52 16 58 12 64 14" marker-end="url(#fl)"/><path class="f2" d="M48 52C54 52 58 56 63 58" marker-end="url(#fl)"/></svg>
+          <svg class="st-fleches" viewBox="0 0 100 80"><defs><marker id="fl" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z"/></marker></defs><path d="M50 30C57 21 66 22 71 33" marker-end="url(#fl)"/></svg>
           <span class="st-gauge"><span class="st-lv"></span><span class="st-seuil"></span></span>
-          <span class="st-jours"><b><i>52</i><i>40</i><i>31</i><i>9</i><i>9</i></b><small>jours de stock</small></span>
-          <span class="st-rack st-gar"><span class="st-sign">Garage</span><span class="st-plank p1"></span></span>
-          <span class="st-rack st-bus"><span class="st-sign">Bus</span></span>
-          <span class="st-rack st-loc"><span class="st-sign">Local</span></span>
+          <span class="st-jours"><b><i>52</i><i>52</i><i>31</i><i>9</i><i>9</i></b><small>jours de stock</small></span>
+          <span class="st-rack st-stock"><span class="st-sign">Stock</span><span class="st-plank"></span></span>
           <span class="carton c0"><b>Seringues</b></span>
           <span class="carton c1"><b>Kits</b></span>
           <span class="carton c2"><b>Kits</b></span>
-          <span class="carton c3"><b>Kits</b></span>
+          <span class="sk-sac st-sac"><span class="st-sign">Maraude</span></span>
           <span class="st-tampon">À commander<br>avant le 12 janvier</span>
           <span class="st-phone"><img src="img/k3.jpg?v=16" alt="" loading="lazy" width="780" height="1688"><img src="img/dash.jpg?v=16" alt="" loading="lazy" width="780" height="1688"><span class="st-valide"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Validé −10</span></span>
           <span class="st-bon"><b>Bon de commande</b><i></i><i></i><i></i></span>
           <span class="st-bilan"><img src="img/desk-ruptures.jpg?v=16" alt="" loading="lazy" width="2560" height="1600"><b>Bilan de l’année · rapport ASA-CAARUD</b></span>
         </div>
         <ol class="story-beats">
-          <li class="beat"><div class="beat-in"><span class="beat-n">1</span><h3>Le carton arrive au garage</h3><p>On range la livraison : le stock principal remonte. Un seul stock, ou un garage et des stocks intermédiaires, comme chez vous.</p></div></li>
-          <li class="beat"><div class="beat-in"><span class="beat-n">2</span><h3>Il part vers le bus et le local</h3><p>Les stocks intermédiaires se remplissent depuis le garage. L’appli dit quand il faut en remonter, avant d’en commander.</p></div></li>
-          <li class="beat"><div class="beat-in"><span class="beat-n">3</span><h3>L’équipe note en 3 touches</h3><p>Où ? Quoi ? Combien ? On note ce qu’on prend dans le stock, pas chaque objet donné (compter objet par objet reste possible). Sur téléphone, même sans réseau, sans compte : un QR code suffit.</p></div></li>
+          <li class="beat"><div class="beat-in"><span class="beat-n">1</span><h3>Le carton arrive au stock</h3><p>On range la livraison : le stock remonte.</p></div></li>
+          <li class="beat"><div class="beat-in"><span class="beat-n">2</span><h3>L’équipe se sert avant la maraude</h3><p>On prend dans le stock ce qu’il faut pour la tournée, et on part.</p></div></li>
+          <li class="beat"><div class="beat-in"><span class="beat-n">3</span><h3>Elle note en 3 touches</h3><p>Où ? Quoi ? Combien ? On note ce qu’on prend dans le stock, pas chaque objet donné (compter objet par objet reste possible). Sur téléphone, même sans réseau, sans compte : un QR code suffit.</p></div></li>
           <li class="beat"><div class="beat-in"><span class="beat-n">4</span><h3>Le responsable stock voit venir la rupture</h3><p>Le stock baisse à chaque saisie, en direct. Avant la rupture, l’alerte arrive avec la quantité à commander.</p></div></li>
           <li class="beat"><div class="beat-in"><span class="beat-n">5</span><h3>La commande part, le bilan se fait tout seul</h3><p>Le bon part chez le fournisseur par mail. En fin d’année : le bilan en PDF, Excel ou Word, comparé à l’année d’avant, et le rapport ASA-CAARUD prérempli.</p></div></li>
         </ol>
@@ -311,22 +309,7 @@ document.querySelectorAll('form[data-endpoint]').forEach((form) => {
  if('IntersectionObserver'in window){const io=new IntersectionObserver(es=>{if(es.some(x=>x.isIntersecting)){load();if(on)io.disconnect()}},{rootMargin:'600px 0px'});io.observe(ph);big.addEventListener('change',()=>{if(big.matches){io.disconnect();io.observe(ph)}})}else load();
 })();
 </script>
-<script>
-(() => {
-  const st = document.querySelector('.story-stage'), beats = [...document.querySelectorAll('.story-beats .beat')];
-  if (!st || !beats.length || !('IntersectionObserver' in window)) return;
-  st.dataset.step = '0'; beats[0].classList.add('is-on');
-  const set = (i) => { st.dataset.step = String(i); beats.forEach((b, k) => b.classList.toggle('is-on', k === i)); };
-  let io;
-  const watch = () => {
-    if (io) io.disconnect();
-    const small = matchMedia('(max-width: 899px)').matches;
-    io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) set(beats.indexOf(e.target)); }), { rootMargin: small ? '-56% 0px -43% 0px' : '-48% 0px -50% 0px' });
-    beats.forEach((b) => io.observe(b));
-  };
-  watch(); matchMedia('(max-width: 899px)').addEventListener('change', watch);
-})();
-</script>
+<script src="story.js?v=1" defer></script>
 <script>window.hallmarkSlots = (m) => { for (const [k, v] of Object.entries(m)) { const s = document.querySelector(`[data-slot="${k}"]`); if (!s) continue; const im = new Image(); im.src = typeof v === 'string' ? v : v.src; im.alt = (typeof v === 'object' && v.alt) || s.dataset.alt || ''; s.querySelectorAll(':scope > img').forEach((o) => o.remove()); s.prepend(im); } };
 document.querySelectorAll('[data-slot] img').forEach((i) => { if (i.complete && !i.naturalWidth) i.remove(); else i.addEventListener('error', () => i.remove(), { once: true }); });</script>
 <script>if(!matchMedia('(prefers-reduced-motion: reduce)').matches)document.addEventListener('pointerdown',(e)=>{const t=e.target.closest&&e.target.closest('a,button,summary,.tab');if(!t)return;const d=document.createElement('span');d.className='tapfx';d.style.left=e.clientX+'px';d.style.top=e.clientY+'px';document.body.appendChild(d);setTimeout(()=>d.remove(),500)},{passive:true});

@@ -68,7 +68,20 @@
   <div class="container porte-page">
     <section class="qsheet" aria-labelledby="etapes-t">
       <h2 id="etapes-t" class="doc-h2">En trois touches</h2>
-      <ol class="porte-steps"><li><b>Choisissez l’activité</b><span>Maraude, permanence, bus… Elle reste choisie pour la suite.</span></li><li><b>Touchez le matériel</b><span>Une carte par produit. La quantité se tape au clavier de l’appli.</span></li><li><b>Validez</b><span>La carte se retourne : c’est noté, et le stock est à jour pour tout le monde.</span></li></ol>
+      <div class="story"><div class="story-stage st-eq" data-step="2" aria-hidden="true">
+<span class="sk-sac eq-sac"><span class="st-sign">Maraude</span></span>
+<span class="sk-phone eq-phone">
+<span class="eq-top">STOCK<em>AARUD</em></span>
+<span class="eq-q eq-q1">Où ?</span>
+<span class="eq-chips"><span class="on">Maraude</span><span>Bus</span><span>Permanence</span></span>
+<span class="eq-q eq-q2">Quoi ?</span>
+<span class="eq-grid"><span class="eq-card eq-kits"><i>Kits d’injection</i><b class="eq-ok"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Validé −5</b></span><span class="eq-card"><i>Seringues</i></span><span class="eq-card"><i>Roule-ta-paille</i></span><span class="eq-card"><i>Préservatifs</i></span></span>
+<span class="eq-sheet"><span class="eq-q">Combien ?</span><span class="eq-pad"><i>−</i><b>5</b><i>+</i></span><span class="eq-val">Valider</span></span>
+<span class="eq-doigt"></span>
+</span>
+<svg class="eq-sync" viewBox="0 0 100 80"><defs><marker id="fle" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z"/></marker></defs><path d="M63 40C66 33 68 31 71 30" marker-end="url(#fle)"/></svg>
+<span class="sk-sheet eq-resp"><small>Écran du responsable stock</small><b>Kits d’injection</b><span class="eq-n"><i>120</i><i>115</i></span><span class="eq-bar"><i></i></span><span class="eq-maj">À jour pour tout le monde</span></span>
+</div><ol class="story-beats"><li class="beat"><div class="beat-in"><span class="beat-n">1</span><h3>Choisissez l’activité</h3><p>Maraude, permanence, bus… Elle reste choisie pour la suite.</p></div></li><li class="beat"><div class="beat-in"><span class="beat-n">2</span><h3>Touchez le matériel</h3><p>Une carte par produit. La quantité se tape au clavier de l’appli.</p></div></li><li class="beat"><div class="beat-in"><span class="beat-n">3</span><h3>Validez</h3><p>La carte se retourne : c’est noté, et le stock est à jour pour tout le monde.</p></div></li></ol></div>
     </section>
     <section class="qsheet" aria-labelledby="cartes-t">
       <h2 id="cartes-t" class="doc-h2">À regarder, à imprimer</h2>
@@ -126,5 +139,6 @@ document.addEventListener('keydown',(e)=>{if(e.key!=='Escape')return;const m=doc
   dlg.addEventListener('click', (e) => { if (e.target === dlg) dlg.close(); });
 })();
 </script>
+<script src="story.js?v=1" defer></script>
 </body>
 </html>

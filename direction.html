@@ -68,7 +68,11 @@
   <div class="container porte-page">
     <section class="qsheet" aria-labelledby="etapes-t">
       <h2 id="etapes-t" class="doc-h2">Ce que ça change</h2>
-      <ol class="porte-steps"><li><b>Moins de ruptures</b><span>L’appli prévient avant qu’un produit manque, et propose la quantité à commander.</span></li><li><b>Moins de temps</b><span>Les bons de commande et les réassorts sont préparés. Le responsable stock vérifie et envoie.</span></li><li><b>Des chiffres fiables</b><span>Les sorties par activité et par mois préremplissent le rapport ASA-CAARUD.</span></li></ol>
+      <div class="story"><div class="story-stage st-di" data-step="2" aria-hidden="true">
+<span class="grp g0 di-rupt"><span class="st-gauge di-gauge"><span class="st-lv"></span><span class="st-seuil"></span></span><span class="di-seuil-l">seuil</span><span class="sk-sheet di-alerte"><small>Avant la rupture</small><b>Kits d’injection</b><span>À commander : <strong>200</strong></span></span></span>
+<span class="grp g1 di-bon"><span class="sk-sheet di-feuille"><b>Bon de commande</b><i></i><i></i><i></i><i></i><i></i></span><span class="di-tampon">Vérifié · envoyé</span></span>
+<span class="grp g2 di-chif"><span class="di-chart"><span class="di-b" style="--d:0ms"><i style="height:30%"></i><i style="height:18%"></i><i style="height:12%"></i></span><span class="di-b" style="--d:90ms"><i style="height:34%"></i><i style="height:16%"></i><i style="height:14%"></i></span><span class="di-b" style="--d:180ms"><i style="height:28%"></i><i style="height:22%"></i><i style="height:12%"></i></span><span class="di-b" style="--d:270ms"><i style="height:38%"></i><i style="height:18%"></i><i style="height:16%"></i></span><span class="di-b" style="--d:360ms"><i style="height:32%"></i><i style="height:20%"></i><i style="height:18%"></i></span><span class="di-b" style="--d:450ms"><i style="height:40%"></i><i style="height:22%"></i><i style="height:14%"></i></span></span><span class="di-leg"><em class="l1">Maraude</em><em class="l2">Bus</em><em class="l3">Permanence</em></span><svg class="di-fl" viewBox="0 0 100 80"><defs><marker id="fld" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z"/></marker></defs><path d="M55 40C60 34 63 33 67 33" marker-end="url(#fld)"/></svg><span class="sk-sheet di-rap"><b>Rapport ASA-CAARUD</b><span><i></i><u></u></span><span><i></i><u></u></span><span><i></i><u></u></span><span><i></i><u></u></span></span></span>
+</div><ol class="story-beats"><li class="beat"><div class="beat-in"><span class="beat-n">1</span><h3>Moins de ruptures</h3><p>L’appli prévient avant qu’un produit manque, et propose la quantité à commander.</p></div></li><li class="beat"><div class="beat-in"><span class="beat-n">2</span><h3>Moins de temps</h3><p>Les bons de commande et les réassorts sont préparés. Le responsable stock vérifie et envoie.</p></div></li><li class="beat"><div class="beat-in"><span class="beat-n">3</span><h3>Des chiffres fiables</h3><p>Les sorties par activité et par mois préremplissent le rapport ASA-CAARUD.</p></div></li></ol></div>
     </section>
     <section class="qsheet" aria-labelledby="cartes-t">
       <h2 id="cartes-t" class="doc-h2">À lire, à montrer</h2>
@@ -126,5 +130,6 @@ document.addEventListener('keydown',(e)=>{if(e.key!=='Escape')return;const m=doc
   dlg.addEventListener('click', (e) => { if (e.target === dlg) dlg.close(); });
 })();
 </script>
+<script src="story.js?v=1" defer></script>
 </body>
 </html>
