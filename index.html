@@ -34,7 +34,7 @@
         <li class="nav-link"><a href="documents.html">Documents</a></li>
         <li class="nav-link"><a href="./#contact">Contact</a></li>
         <li class="nav-link nav-link--app"><a href="https://stockaarud.github.io/stockaarud/" target="_blank" rel="noopener">Déjà installé ? Ouvrir l’appli</a></li>
-        <li><a class="btn btn--primary btn--nav" href="demo/" target="_blank" rel="noopener">Essayer la démo</a></li>
+        <li><a class="btn btn--secondary btn--nav" href="demo/" target="_blank" rel="noopener">Essayer la démo</a></li>
       </ul>
       <details class="nav-menu">
         <summary aria-label="Menu"><span class="burger" aria-hidden="true"><i></i><i></i><i></i></span>Menu</summary>
@@ -45,7 +45,7 @@
             <li><a href="documents.html">Documents</a></li>
             <li><a href="./#contact">Contact</a></li>
           </ul>
-          <a class="btn btn--primary" href="demo/" target="_blank" rel="noopener">Essayer la démo</a>
+          <a class="btn btn--secondary" href="demo/" target="_blank" rel="noopener">Essayer la démo</a>
           <a class="nav-drop-app" href="https://stockaarud.github.io/stockaarud/" target="_blank" rel="noopener">Déjà installé ? Ouvrir l’appli</a>
         </div>
       </details>
@@ -67,7 +67,7 @@
       </div>
       <div class="hero-visual hero-phones" aria-label="Aperçu de l’appli">
         <figure class="sheet shot shot--phone hp-back" style="--r: -5deg"><figcaption class="hp-cap">Responsable stock</figcaption><img src="img/dash.jpg?v=16" width="780" height="1688" alt="Le tableau de bord du responsable stock : les produits à commander avant la rupture."></figure>
-        <figure class="sheet shot shot--phone hp-front" style="--r: 3deg"><figcaption class="hp-cap">L’équipe</figcaption><img src="img/k3.jpg?v=16" width="780" height="1688" alt="Saisie d’une sortie sur téléphone : Maraude, kits d’injection, quantité, bouton Valider."></figure>
+        <figure class="sheet shot shot--phone hp-front" style="--r: 3deg"><figcaption class="hp-cap">L’équipe</figcaption><span class="geste-box"><span class="geste" aria-hidden="true"><span class="g-n"><i>3</i><i>4</i><i>5</i></span><span class="g-doigt"></span><span class="g-ok"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><b>Validé</b><small>− 5 kits d’injection</small></span></span><img src="img/k3.jpg?v=16" width="780" height="1688" alt="Saisie d’une sortie sur téléphone : Maraude, kits d’injection, quantité, bouton Valider."></span></figure>
       </div>
     </div>
   </section>
@@ -130,66 +130,43 @@
     </div>
   </section>
 
-  <section class="section" aria-labelledby="epingler">
+  <section class="section" id="histoire" aria-labelledby="histoire-t">
     <div class="container">
       <div class="penbox">
-      <svg class="pen" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M1.5 2.6C28 1.2 66 3.1 98.6 1.7M97.4 0.4C98.6 31 96.9 68 98.1 99.2M99.1 97.6C67 98.9 33 97.1 0.9 98.5M2.6 99.6C1.3 66 3 34 1.7 0.8"/></svg>
+      <svg class="pen" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M1.2 0.5C30 0.1 68 0.7 98.9 0.3M99.4 0.2C98.9 33 99.8 67 99.2 99.6M98.8 99.6C66 99.9 33 99.4 1.1 99.8M0.6 99.7C1.2 66 0.3 33 0.8 0.2"/></svg>
       <div class="section-head">
-        <h2 id="epingler">Simple pour l’équipe, complète pour le responsable stock</h2>
+        <h2 id="histoire-t">Du carton au bilan</h2>
+        <p class="lead">Ce que note l’équipe, ce que voit le responsable stock, en cinq temps.</p>
       </div>
-      <div class="roles">
-        <div class="sheet role" style="--r: -0.6deg">
-          <p class="role-k">Sur le terrain</p>
-          <h3 class="role-t">L’équipe</h3>
-          <ul class="role-l">
-            <li>Note ce qu’elle prend dans le stock : où, quoi, combien.</li>
-            <li>Sur son téléphone, même sans réseau.</li>
-            <li>Sans compte ni mot de passe : un QR code suffit.</li>
-          </ul>
+      <div class="story">
+        <div class="story-stage" data-step="4" aria-hidden="true">
+          <span class="st-four">Fournisseur</span>
+          <svg class="st-fleches" viewBox="0 0 100 100" preserveAspectRatio="none"><path class="f1" d="M30 56 C40 14 56 8 72 28"/><path class="f2" d="M36 56 C44 26 60 30 72 70"/></svg>
+          <span class="st-etag st-gar"><span class="st-l">Garage<small> · stock principal</small></span></span>
+          <span class="st-etag st-bus"><span class="st-l">Bus</span></span>
+          <span class="st-etag st-loc"><span class="st-l">Local</span></span>
+          <span class="carton c0"><b>Seringues</b></span>
+          <span class="carton c1"><b>Kits</b></span>
+          <span class="carton c2"><b>Kits</b></span>
+          <span class="carton c3"><b>Kits</b></span>
+          <span class="st-tank"><span class="st-lv"></span><span class="st-seuil"></span><span class="st-tl">Réserve du garage</span></span>
+          <span class="st-tampon">À commander<br>avant le 12 janvier</span>
+          <span class="st-phone"><img src="img/k3.jpg?v=16" alt="" loading="lazy" width="780" height="1688"><img src="img/dash.jpg?v=16" alt="" loading="lazy" width="780" height="1688"><span class="st-valide"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Validé −10</span></span>
+          <span class="st-bon"><b>Bon de commande</b><i></i><i></i><i></i></span>
+          <span class="st-bilan"><img src="img/desk-ruptures.jpg?v=16" alt="" loading="lazy" width="2560" height="1600"><b>Bilan de l’année · rapport ASA-CAARUD</b></span>
         </div>
-        <p class="role-arrow"><span aria-hidden="true">→</span> en direct</p>
-        <div class="sheet sheet--wall role" style="--r: 0.6deg">
-          <p class="role-k">Au bureau</p>
-          <h3 class="role-t">Le responsable stock</h3>
-          <ul class="role-l">
-            <li>Voit le stock bouger à chaque saisie de l’équipe.</li>
-            <li>Reçoit l’alerte avant la rupture, et la commande prête.</li>
-            <li>Sort les chiffres de l’année et le rapport ASA-CAARUD.</li>
-          </ul>
-        </div>
+        <ol class="story-beats">
+          <li class="beat"><div class="beat-in sheet"><h3>Le carton arrive au garage</h3><p>On range la livraison : le stock principal remonte. Un seul stock, ou un garage et des stocks intermédiaires, comme chez vous.</p></div></li>
+          <li class="beat"><div class="beat-in sheet"><h3>Il part vers le bus et le local</h3><p>Les stocks intermédiaires se remplissent depuis le garage. L’appli dit quand il faut en remonter, avant d’en commander.</p></div></li>
+          <li class="beat"><div class="beat-in sheet"><h3>L’équipe note en 3 touches</h3><p>Où ? Quoi ? Combien ? On note ce qu’on prend dans le stock, pas chaque objet donné (compter objet par objet reste possible). Sur téléphone, même sans réseau, sans compte : un QR code suffit.</p></div></li>
+          <li class="beat"><div class="beat-in sheet sheet--wall"><h3>Le responsable stock voit venir la rupture</h3><p>Le stock baisse à chaque saisie, en direct. Avant la rupture, l’alerte arrive avec la quantité à commander.</p></div></li>
+          <li class="beat"><div class="beat-in sheet sheet--fluoro"><h3>La commande part, le bilan se fait tout seul</h3><p>Le bon part chez le fournisseur par mail. En fin d’année : le bilan en PDF, Excel ou Word, comparé à l’année d’avant, et le rapport ASA-CAARUD prérempli.</p></div></li>
+        </ol>
       </div>
-      <div class="wall" data-wall>
-        <div class="sheet sheet--fluoro flyer flyer--big" style="--r: -1deg"><b>3 clics</b><span>pour noter ce qu’on prend dans le stock, pas chaque objet donné à chaque personne. Compter objet par objet reste possible.</span></div>
-        <div class="sheet flyer flyer--wide"><b>1 minute</b><span>pour commencer, sans compte. En ligne pour toute l’équipe quand vous voulez.</span></div>
-        <div class="sheet flyer" style="--r: 1.5deg"><b>Hors ligne</b><span>En maraude, en festival, au fond d’un local.</span></div>
-        <div class="sheet sheet--wall flyer"><b>Vos données chez vous</b><span>Chaque CAARUD a sa propre base.</span></div>
-        <div class="sheet sheet--fluoro flyer flyer--full" style="--r: 0.8deg"><b>Le bilan de l’année</b><span>En PDF, Excel ou Word, comparé à l’année d’avant : catégories, activités, prêts et dons par association, budget, stock. Vos tableurs des années passées se reprennent.</span></div>
-        <div class="sheet flyer flyer--full" style="--r: -0.6deg"><b>Téléphone et ordinateur</b><span>L’équipe note sur son téléphone. Le responsable stock gère aussi depuis l’ordinateur : commandes, statistiques, inventaire, matériel en tableur, exports PDF.</span></div>
-      </div>
-      </div>
-    </div>
-  </section>
-
-  <section class="section" aria-labelledby="marche">
-    <div class="container">
-      <div class="penbox">
-      <svg class="pen" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M0.8 1.9C35 3 70 1 99.2 2.4M98.3 0.6C97.2 36 98.9 66 97.6 99.5M98.8 98.2C64 97 31 99.1 1.3 97.8M1.9 99.3C3 63 1.1 30 2.5 0.3"/></svg>
-      <div class="section-head">
-        <h2 id="marche">De l’installation au bilan de l’année</h2>
-      </div>
-      <div class="switcher">
-        <div class="tabs" role="tablist" aria-label="Les étapes">
-          <button class="tab" type="button" role="tab" id="tab-organisation" aria-controls="pan-organisation" aria-selected="true" tabindex="0"><span class="tab-n">1</span><span class="tab-t"><b>Votre organisation</b>Un stock principal ou plusieurs, vos activités, votre matériel.</span></button>
-          <button class="tab" type="button" role="tab" id="tab-saisie" aria-controls="pan-saisie" aria-selected="false" tabindex="-1"><span class="tab-n">2</span><span class="tab-t"><b>3 clics, c’est noté</b>Où ? Quoi ? Combien ? Ce qu’on prend dans le stock, d’un coup ou objet par objet, au choix. Même sans réseau.</span></button>
-          <button class="tab" type="button" role="tab" id="tab-alertes" aria-controls="pan-alertes" aria-selected="false" tabindex="-1"><span class="tab-n">3</span><span class="tab-t"><b>L’alerte avant la rupture</b>Quoi commander, combien, et avant quand.</span></button>
-          <button class="tab" type="button" role="tab" id="tab-chiffres" aria-controls="pan-chiffres" aria-selected="false" tabindex="-1"><span class="tab-n">4</span><span class="tab-t"><b>Les chiffres de l’année</b>Un bilan complet en PDF, Excel ou Word, comparé à l’année d’avant, et le rapport ASA-CAARUD prérempli case par case.</span></button>
-        </div>
-        <div class="stage-area">
-        <figure class="panel sheet shot shot--phone" role="tabpanel" id="pan-organisation" aria-labelledby="tab-organisation" style="--r: 1.2deg"><div data-slot="organisation" data-kind="product" data-alt="L’écran « Vos activités » de l’installation guidée : Accueil, Maraude, Festif et Permanence au local sont cochés."><img src="img/w2.jpg?v=11" width="780" height="1688" alt="L’écran « Vos activités » de l’installation guidée : Accueil, Maraude, Festif et Permanence au local sont cochés." loading="lazy"></div></figure>
-        <figure class="panel sheet shot shot--phone" role="tabpanel" id="pan-saisie" aria-labelledby="tab-saisie" style="--r: -1.5deg"><div data-slot="saisie" data-kind="product" data-alt="Saisie d’une sortie : Maraude, Kits d’injection, quantité 50, bouton Valider."><img src="img/k3.jpg?v=16" width="780" height="1688" alt="Saisie d’une sortie : Maraude, Kits d’injection, quantité 50, bouton Valider." loading="lazy"></div></figure>
-        <figure class="panel sheet shot shot--phone" role="tabpanel" id="pan-alertes" aria-labelledby="tab-alertes" style="--r: 1deg"><div data-slot="alertes" data-kind="product" data-alt="Tableau de bord : alertes de commande pour les kits base et les seringues, produits à commander, budget dépensé."><img src="img/dash.jpg?v=16" width="780" height="1688" alt="Tableau de bord : alertes de commande pour les kits base et les seringues, produits à commander, budget dépensé." loading="lazy"></div></figure>
-        <figure class="panel sheet shot shot--desk" role="tabpanel" id="pan-chiffres" aria-labelledby="tab-chiffres" style="--r: -0.8deg"><div data-slot="chiffres" data-kind="product" data-alt="Statistiques, vue Les ruptures sur un an : produits touchés, jours de rupture cumulés, frise par produit."><img src="img/desk-ruptures.jpg?v=16" width="2560" height="1600" alt="Statistiques, vue Les ruptures sur un an : produits touchés, jours de rupture cumulés, frise par produit." loading="lazy"></div><figcaption>Données fictives.</figcaption></figure>
-        </div>
+      <div class="trois">
+        <div class="sheet flyer" style="--r: -0.8deg"><b>Hors ligne</b><span>En maraude, en festival, au fond d’un local : on note quand même, tout part au retour du réseau.</span></div>
+        <div class="sheet sheet--wall flyer" style="--r: 0.6deg"><b>Vos données chez vous</b><span>Chaque CAARUD a sa propre base. Rien sur les personnes accueillies.</span></div>
+        <div class="sheet flyer" style="--r: -0.4deg"><b>Téléphone et ordinateur</b><span>L’équipe note sur son téléphone. Le responsable stock gère aussi depuis l’ordinateur : commandes, statistiques, inventaire, exports.</span></div>
       </div>
       </div>
     </div>
@@ -198,7 +175,7 @@
   <section class="section" id="contact" aria-labelledby="ecrire">
     <div class="container">
       <div class="penbox contact">
-      <svg class="pen" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M2 1.4C31 2.8 69 0.9 98.9 2.9M97.9 1C98.8 33 97 71 98.6 98.9M99.3 98.8C70 97.3 30 99 0.7 97.4M2.2 98.9C1 70 2.9 31 1.4 0.5"/></svg>
+      <svg class="pen" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M0.9 0.6C31 0.2 69 0.8 98.8 0.3M99.3 0.4C99.8 34 98.9 70 99.5 99.5M99.1 99.6C70 99.2 30 99.9 0.8 99.5M0.4 99.6C0.9 70 0.2 31 0.7 0.3"/></svg>
       <div class="contact-text">
         <h2 id="ecrire">Une question ? Écrivez-nous</h2>
         <p class="lead">Pour essayer Stockaarud dans votre CAARUD, ou pour de l’aide à l’installation.</p>
@@ -227,6 +204,12 @@
           <label for="c-msg">Votre message</label>
           <textarea id="c-msg" name="message" rows="5" required></textarea>
           <p class="field-err" id="c-msg-err" hidden></p>
+        </div>
+        <div class="envoi" hidden>
+          <span class="envoi-carton" aria-hidden="true"><span class="envoi-scotch">Envoyé</span></span>
+          <p class="envoi-t" tabindex="-1">Merci, votre message est parti.</p>
+          <p class="envoi-r"></p>
+          <button class="btn btn--secondary envoi-autre" type="button">Écrire un autre message</button>
         </div>
         <div class="field--wide form-foot">
           <button class="btn btn--primary" type="submit">Envoyer le message</button>
@@ -309,7 +292,7 @@ document.querySelectorAll('form[data-endpoint]').forEach((form) => {
     }
     const btn = form.querySelector('button[type="submit"]'); btn.disabled = true; help.textContent = 'Envoi en cours…';
     fetch(form.dataset.endpoint, { method: 'POST', body: new FormData(form), headers: { Accept: 'application/json' } })
-      .then((r) => { help.textContent = r.ok ? 'Merci, votre message est parti. Réponse à ' + d.email + '.' : 'Le message n’est pas parti. Réessayez dans une minute, ou écrivez à ' + form.dataset.mailto + '.'; if (r.ok) form.reset(); })
+      .then((r) => { if (r.ok) { help.textContent = ''; form.reset(); const ev = form.querySelector('.envoi'); ev.querySelector('.envoi-r').textContent = 'Réponse à ' + d.email + '.'; ev.hidden = false; form.classList.add('is-sent'); ev.querySelector('.envoi-t').focus({ preventScroll: true }); ev.querySelector('.envoi-autre').onclick = () => { form.classList.remove('is-sent'); ev.hidden = true; form.querySelector('input').focus(); }; } else help.textContent = 'Le message n’est pas parti. Réessayez dans une minute, ou écrivez à ' + form.dataset.mailto + '.'; })
       .catch(() => { help.textContent = 'Le message n’est pas parti. Réessayez dans une minute, ou écrivez à ' + form.dataset.mailto + '.'; })
       .finally(() => { btn.disabled = false; });
   });
@@ -325,6 +308,22 @@ document.querySelectorAll('form[data-endpoint]').forEach((form) => {
  seg.forEach(b=>b.addEventListener('click',()=>{if(!on)return window.open('demo/','_blank');mark(b.dataset.role);send({cmd:'role',v:b.dataset.role})}));
  document.querySelector('.live-reset').addEventListener('click',e=>{if(!on)return;const b=e.currentTarget;if(b.dataset.ok!=='1'){b.dataset.ok='1';b.textContent='Sûr ? Toucher encore';setTimeout(()=>{b.dataset.ok='';b.textContent='Remettre à zéro'},4000);return}b.dataset.ok='';b.textContent='Remettre à zéro';mark('equipe');send({cmd:'reset'})});
  if('IntersectionObserver'in window){const io=new IntersectionObserver(es=>{if(es.some(x=>x.isIntersecting)){load();if(on)io.disconnect()}},{rootMargin:'600px 0px'});io.observe(ph);big.addEventListener('change',()=>{if(big.matches){io.disconnect();io.observe(ph)}})}else load();
+})();
+</script>
+<script>
+(() => {
+  const st = document.querySelector('.story-stage'), beats = [...document.querySelectorAll('.story-beats .beat')];
+  if (!st || !beats.length || !('IntersectionObserver' in window)) return;
+  st.dataset.step = '0'; beats[0].classList.add('is-on');
+  const set = (i) => { st.dataset.step = String(i); beats.forEach((b, k) => b.classList.toggle('is-on', k === i)); };
+  let io;
+  const watch = () => {
+    if (io) io.disconnect();
+    const small = matchMedia('(max-width: 899px)').matches;
+    io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) set(beats.indexOf(e.target)); }), { rootMargin: small ? '-72% 0px -26% 0px' : '-48% 0px -50% 0px' });
+    beats.forEach((b) => io.observe(b));
+  };
+  watch(); matchMedia('(max-width: 899px)').addEventListener('change', watch);
 })();
 </script>
 <script>window.hallmarkSlots = (m) => { for (const [k, v] of Object.entries(m)) { const s = document.querySelector(`[data-slot="${k}"]`); if (!s) continue; const im = new Image(); im.src = typeof v === 'string' ? v : v.src; im.alt = (typeof v === 'object' && v.alt) || s.dataset.alt || ''; s.querySelectorAll(':scope > img').forEach((o) => o.remove()); s.prepend(im); } };
