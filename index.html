@@ -67,7 +67,7 @@
       </div>
       <div class="hero-visual hero-phones" aria-label="Aperçu de l’appli">
         <figure class="sheet shot shot--phone hp-back" style="--r: -5deg"><figcaption class="hp-cap">Responsable stock</figcaption><img src="img/dash.jpg?v=16" width="780" height="1688" alt="Le tableau de bord du responsable stock : les produits à commander avant la rupture."></figure>
-        <figure class="sheet shot shot--phone hp-front" style="--r: 3deg"><figcaption class="hp-cap">L’équipe</figcaption><span class="geste-box"><span class="geste" aria-hidden="true"><span class="g-n"><i>3</i><i>4</i><i>5</i></span><span class="g-doigt"></span><span class="g-ok"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><b>Validé</b><small>− 5 kits d’injection</small></span></span><img src="img/k3.jpg?v=16" width="780" height="1688" alt="Saisie d’une sortie sur téléphone : Maraude, kits d’injection, quantité, bouton Valider."></span></figure>
+        <figure class="sheet shot shot--phone hp-front" style="--r: 3deg"><figcaption class="hp-cap">L’équipe</figcaption><span class="geste-box"><span class="geste" aria-hidden="true"><span class="g-n"><i>3</i><i>4</i><i>5</i></span><span class="g-doigt"></span><span class="g-ok"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><b>Validé</b><small>− 5 kits d’injection</small></span></span><img src="img/k3.jpg?v=16" width="780" height="1688" alt="Saisie d’une sortie sur téléphone : Maraude, kits d’injection, quantité, bouton Valider."></span><button type="button" class="hp-live">Essayez, c’est la vraie appli</button><a class="hp-plein" href="demo/" target="_blank" rel="noopener">Plein écran ↗</a></figure>
       </div>
     </div>
   </section>
@@ -309,7 +309,16 @@ document.querySelectorAll('form[data-endpoint]').forEach((form) => {
  if('IntersectionObserver'in window){const io=new IntersectionObserver(es=>{if(es.some(x=>x.isIntersecting)){load();if(on)io.disconnect()}},{rootMargin:'600px 0px'});io.observe(ph);big.addEventListener('change',()=>{if(big.matches){io.disconnect();io.observe(ph)}})}else load();
 })();
 </script>
-<script src="story.js?v=1" defer></script>
+<script>
+/* Accueil : la démo en direct dans le téléphone du haut, sur ordinateur, au clic */
+(function(){const fig=document.querySelector('.hp-front'),btn=fig&&fig.querySelector('.hp-live');if(!btn)return;const box=fig.querySelector('.geste-box');
+ let fr=null;const fit=()=>{if(fr)fr.style.transform='scale('+(box.clientWidth/390)+')'};
+ btn.addEventListener('click',()=>{if(fr)return;fr=document.createElement('iframe');fr.className='hp-frame';fr.title='Démo de Stockaarud, CAARUD fictif';fr.src='demo/?embed=1';box.appendChild(fr);fit();
+  fr.addEventListener('load',()=>{fig.classList.add('is-live');try{fr.focus()}catch(e){}});const cap=fig.querySelector('.hp-cap');if(cap)cap.textContent='L’équipe · en direct'});
+ window.addEventListener('resize',fit);
+})();
+</script>
+<script src="story.js?v=2" defer></script>
 <script>window.hallmarkSlots = (m) => { for (const [k, v] of Object.entries(m)) { const s = document.querySelector(`[data-slot="${k}"]`); if (!s) continue; const im = new Image(); im.src = typeof v === 'string' ? v : v.src; im.alt = (typeof v === 'object' && v.alt) || s.dataset.alt || ''; s.querySelectorAll(':scope > img').forEach((o) => o.remove()); s.prepend(im); } };
 document.querySelectorAll('[data-slot] img').forEach((i) => { if (i.complete && !i.naturalWidth) i.remove(); else i.addEventListener('error', () => i.remove(), { once: true }); });</script>
 <script>if(!matchMedia('(prefers-reduced-motion: reduce)').matches)document.addEventListener('pointerdown',(e)=>{const t=e.target.closest&&e.target.closest('a,button,summary,.tab');if(!t)return;const d=document.createElement('span');d.className='tapfx';d.style.left=e.clientX+'px';d.style.top=e.clientY+'px';document.body.appendChild(d);setTimeout(()=>d.remove(),500)},{passive:true});
