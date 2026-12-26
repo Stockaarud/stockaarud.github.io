@@ -754,7 +754,7 @@ main img:not([src*="logo"]):not([src*="wordmark"]) { outline: 1px solid oklch(0 
 .geste { position: absolute; inset: 0; pointer-events: none; display: none; }
 @media (prefers-reduced-motion: no-preference) {
   .geste { display: block; }
-  .g-n { position: absolute; left: 31.6%; top: 57.4%; width: 37.2%; height: 7.4%; display: grid; place-items: center; background: #fff; border-radius: 1.6cqw; }
+  .g-n { position: absolute; left: 31.6%; top: 58.1%; width: 37.2%; height: 7.4%; display: grid; place-items: center; background: #fff; border-radius: 1.6cqw; }
   .g-n i { grid-area: 1 / 1; font-style: normal; font-family: "Atkinson Hyperlegible", var(--font-body); font-weight: 700; font-size: 9.4cqw; line-height: 1; color: oklch(21% 0.018 177); opacity: 0; animation: 8s infinite step-end; }
   .g-n i:nth-child(1) { animation-name: gN1; } .g-n i:nth-child(2) { animation-name: gN2; } .g-n i:nth-child(3) { animation-name: gN3; }
   @keyframes gN1 { 0% { opacity: 1; } 16% { opacity: 0; } 86% { opacity: 1; } }
@@ -763,10 +763,10 @@ main img:not([src*="logo"]):not([src*="wordmark"]) { outline: 1px solid oklch(0 
   .g-doigt { position: absolute; width: 11cqw; height: 11cqw; margin: -5.5cqw 0 0 -5.5cqw; border-radius: 50%; background: oklch(21% 0.018 177 / 0.28); border: 0.8cqw solid #fff; box-shadow: 0 1cqw 3cqw oklch(18% 0.01 60 / 0.3); opacity: 0; animation: gDoigt 8s infinite cubic-bezier(.4,0,.2,1); }
   @keyframes gDoigt {
     0%, 8% { left: 70%; top: 72%; opacity: 0; scale: 1; }
-    12% { left: 87.2%; top: 61%; opacity: 1; scale: 1; } 14.5% { scale: .78; } 17% { scale: 1; }
-    26.5% { left: 87.2%; top: 61%; scale: .78; } 29% { scale: 1; }
-    40% { left: 50%; top: 80.6%; scale: 1; } 43.5% { scale: .78; } 46% { scale: 1; opacity: 1; }
-    50%, 100% { left: 50%; top: 80.6%; opacity: 0; }
+    12% { left: 87.2%; top: 61.6%; opacity: 1; scale: 1; } 14.5% { scale: .78; } 17% { scale: 1; }
+    26.5% { left: 87.2%; top: 61.6%; scale: .78; } 29% { scale: 1; }
+    40% { left: 50%; top: 81.3%; scale: 1; } 43.5% { scale: .78; } 46% { scale: 1; opacity: 1; }
+    50%, 100% { left: 50%; top: 81.3%; opacity: 0; }
   }
   .g-ok { position: absolute; left: 6%; right: 6%; top: 48%; display: grid; justify-items: center; gap: 1.2cqw; padding: 5cqw 4cqw; background: var(--color-wall); color: var(--color-wall-ink); border-radius: 3cqw; box-shadow: 0 2cqw 6cqw oklch(18% 0.01 60 / 0.35); opacity: 0; transform: perspective(60cqw) rotateX(70deg) scale(.9); animation: gOk 8s infinite; }
   .g-ok svg { width: 13cqw; height: 13cqw; fill: none; stroke: currentColor; stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
@@ -1076,3 +1076,73 @@ main img:not([src*="logo"]):not([src*="wordmark"]) { outline: 1px solid oklch(0 
 .hp-plein { display: none; }
 .hp-front.is-live .hp-plein { display: inline-block; position: absolute; z-index: 3; right: 0; top: calc(100% + 10px); font-weight: 700; font-size: var(--text-sm, .9rem); background: var(--color-paper-3); padding: 4px 10px; border: 2px solid var(--color-ink); color: var(--color-ink); text-decoration: none; }
 @media (prefers-reduced-motion: reduce) { .hp-live::before { animation: none; } .hp-frame { transition: none; } }
+
+/* ---------- Finition : le carton en haut, du papier clair pour lire, un bandeau vert pour essayer ---------- */
+body { background: var(--color-paper-3); }
+.fibre::before { display: none; }
+.nav-wrap, .hero, .portes, .doc-hero, .vide { background: var(--color-paper); }
+.nav, .doors .door, .hero-phones > .shot, .need, .band .film { box-shadow: 0 1px 2px oklch(30% 0.04 70 / .18), 0 10px 24px -10px oklch(30% 0.04 70 / .35); }
+
+/* tout est droit, sauf l'étiquette « Gratuit » et les deux téléphones */
+.sheet:not(.tag-free, .hp-back, .hp-front), .trois .flyer, .role { rotate: 0deg; }
+.live-phone { rotate: 0deg; }
+
+/* rythme : moins de vide, des blocs de même hauteur */
+.portes { padding-bottom: var(--space-3xl); }
+.portes + .band { margin-top: 0; }
+.band { padding-block: var(--space-3xl); }
+.band + .section { padding-block: var(--space-3xl); }
+.trust { padding-left: 0; border-left: 0; font-weight: 400; color: var(--color-ink-2); }
+
+/* essayer : bandeau vert */
+.live { background: var(--color-wall); color: var(--color-wall-ink); }
+.live-phone { border-color: oklch(17% 0.02 170); background: oklch(17% 0.02 170); box-shadow: 0 30px 60px -20px oklch(12% 0.03 165 / .7); }
+.live h2, .live .live-reset, .live a.live-full { color: var(--color-wall-ink); }
+.live-seg { box-shadow: none; }
+.live :focus-visible { outline-color: var(--color-accent); }
+.live-seg button[aria-pressed="true"] { background: var(--color-accent); color: var(--color-accent-ink); }
+
+/* du carton au bilan */
+.penbox { padding: 0; }
+.story { --stage-bg: var(--color-paper-3); }
+.story .story-stage { box-shadow: none; }
+.js .beat-in { opacity: .5; }
+.beat { min-height: 48vh; }
+.beat h3 { max-width: 18ch; font-size: clamp(1.9rem, 1.4vw + 1.2rem, 2.7rem); line-height: 1; }
+.beat-n { font-size: clamp(2.2rem, 1.6vw + 1.2rem, 3rem); }
+.trois .flyer { min-height: 0; padding: var(--space-lg) var(--space-xl) var(--space-xl); gap: var(--space-sm); align-content: start; box-shadow: none; border: 1px solid var(--color-rule-2); }
+.trois .flyer.sheet--wall { border-color: var(--color-wall); }
+.trois .flyer b { font-size: clamp(1.7rem, 1vw + 1rem, 2.1rem); }
+.trois .flyer span { max-width: 36ch; }
+
+/* contact */
+.contact-form { box-shadow: none; border: 1px solid var(--color-rule-2); background: #fff; }
+
+/* pages de détail : feuilles blanches à filet fin */
+.doc-hero { padding-block: var(--space-2xl); margin-bottom: var(--space-2xl); }
+.qsheet, .toc.sheet, .typed.sheet { background: #fff; box-shadow: none; border: 1px solid var(--color-rule-2); }
+.qsheet .story { --stage-bg: #fff; }
+.qsheet--top { margin-top: var(--space-xl); }
+.guide .who { background: var(--color-paper-3); }
+.guide .guide-part .step { background: #fff; box-shadow: none; border: 1px solid var(--color-rule-2); }
+.sheet--wall.done { box-shadow: none; }
+
+/* pied de page vert */
+.footer { background: var(--color-wall); color: var(--color-wall-ink); margin-top: var(--space-3xl); padding-block: var(--space-2xl) var(--space-xl); }
+.footer-h, .footer small, .footer-line { color: inherit; }
+.footer-grid { border-top: 0; padding-top: 0; }
+.footer a, .footer li a, .footer small a { color: var(--color-wall-ink); text-decoration-color: color-mix(in oklab, currentColor 45%, transparent); }
+.footer a:hover { text-decoration-color: var(--color-accent); }
+.footer :focus-visible { outline-color: var(--color-accent); }
+
+@media (max-width: 60rem) { .portes, .band, .band + .section { padding-bottom: var(--space-2xl); } .band, .band + .section { padding-top: var(--space-2xl); } }
+@media (max-width: 40rem) {
+  .hero { padding-top: var(--space-xl); }
+  .hero .actions .btn { flex: 1 1 100%; }
+  .doc-hero { padding-block: var(--space-xl); margin-bottom: var(--space-lg); }
+  .beat, .beat:first-child, .beat:last-child { min-height: 36vh; }
+  .beat h3 { font-size: 1.75rem; } .beat-n { font-size: 2rem; }
+  .trois .flyer { padding: var(--space-md) var(--space-lg) var(--space-lg); } .trois .flyer b { font-size: 1.6rem; }
+  .footer { margin-top: var(--space-2xl); }
+}
+@media print { body, .nav-wrap, .hero, .doc-hero, .live, .footer { background: none; color: var(--color-ink); } .qsheet, .toc.sheet, .typed.sheet { border: 0; } .doc-hero { margin-bottom: 0; } }
