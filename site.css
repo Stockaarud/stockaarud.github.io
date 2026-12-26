@@ -1145,4 +1145,4 @@ body { background: var(--color-paper-3); }
   .trois .flyer { padding: var(--space-md) var(--space-lg) var(--space-lg); } .trois .flyer b { font-size: 1.6rem; }
   .footer { margin-top: var(--space-2xl); }
 }
-@media print { body, .nav-wrap, .hero, .doc-hero, .live, .footer { background: none; color: var(--color-ink); } .qsheet, .toc.sheet, .typed.sheet { border: 0; } .doc-hero { margin-bottom: 0; } }
+@media print { body, .nav-wrap, .hero, .doc-hero, .live, .footer { background: none; color: var(--color-ink); } .qsheet, .toc.sheet, .typed.sheet { border: 0; } .doc-hero { margin-bottom: 0; } .guide .guide-part .step { background: none; border: 0; border-top: 1px solid var(--color-ink); border-radius: 0; } }
