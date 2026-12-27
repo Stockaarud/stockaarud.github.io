@@ -141,6 +141,7 @@
   const demoLink = () => "https://stockaarud.github.io/demo/";
   window.SKB = Object.freeze({
     get role() { return role; },
+    demo: true, /* dans la démo, les étiquettes QR sont allumées d'office, pour qu'on puisse les essayer */
     get url() { return "démo (données dans ce navigateur)"; },
     async newCode() { return "DEMO2026"; },
     async disableCodes() {}, async removeTeam() {}, async removeGest() {},
