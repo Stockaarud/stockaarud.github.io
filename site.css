@@ -1145,4 +1145,12 @@ body { background: var(--color-paper-3); }
   .trois .flyer { padding: var(--space-md) var(--space-lg) var(--space-lg); } .trois .flyer b { font-size: 1.6rem; }
   .footer { margin-top: var(--space-2xl); }
 }
+/* accueil : le scanner */
+.scan .band-text > p:not(.lead) { max-width: 46ch; margin: 0; }
+.scan .scan-vid { justify-self: center; width: min(100%, 330px); }
+.band.scan { margin-top: 0; }
+.scan-vid figcaption { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: var(--space-sm); align-items: center; font-size: var(--text-sm, .95rem); margin-top: var(--space-xs); }
+.scan-btn { min-width: 84px; min-height: 44px; padding: 0 14px; border: 0; font: inherit; font-weight: 700; background: var(--color-ink); color: var(--color-paper-3); cursor: pointer; }
+.scan-btn:focus-visible { outline: 3px solid var(--color-focus); outline-offset: 3px; }
+.scan + .section { margin-top: 0; }
 @media print { body, .nav-wrap, .hero, .doc-hero, .live, .footer { background: none; color: var(--color-ink); } .qsheet, .toc.sheet, .typed.sheet { border: 0; } .doc-hero { margin-bottom: 0; } .guide .guide-part .step { background: none; border: 0; border-top: 1px solid var(--color-ink); border-radius: 0; } }

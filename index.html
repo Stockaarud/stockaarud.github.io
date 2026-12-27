@@ -19,7 +19,7 @@
 <meta property="og:image:alt" content="Stockaarud : le stock RdR, suivi en direct. Une capture de l’appli sur téléphone.">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="img/icon.png">
-<link rel="stylesheet" href="site.css?v=74">
+<link rel="stylesheet" href="site.css?v=75">
 </head>
 <body class="fibre">
 <script>document.documentElement.classList.add('js');</script>
@@ -127,6 +127,28 @@
           <a class="btn btn--primary live-open" href="demo/" target="_blank" rel="noopener">Ouvrir la démo</a>
         </div>
       </div>
+    </div>
+  </section>
+
+  <section class="band band--light scan" id="scanner" aria-labelledby="scan-t">
+    <div class="container band-grid">
+      <div class="band-text">
+        <h2 id="scan-t">Scannez le carton</h2>
+        <p class="lead">Une étiquette QR sur chaque carton. L’équipe la vise avec son téléphone : la fiche du bon produit s’ouvre, il reste la quantité à valider.</p>
+        <ol class="live-steps">
+          <li>Le responsable stock imprime la planche, avec le dessin de chaque produit.</li>
+          <li>Il colle une étiquette par carton ou par étagère.</li>
+          <li>L’équipe scanne, valide, et passe au carton suivant.</li>
+        </ol>
+        <p>C’est une option, à activer dans les réglages. Sans étiquette, on cherche le produit par son nom.</p>
+        <p class="scan-essai"><b>Pour essayer :</b> affichez <a href="docs/etiquettes-qr-demo.pdf" target="_blank" rel="noopener">la planche de démo (PDF)</a> sur un ordinateur, ouvrez <a href="demo/" target="_blank" rel="noopener">la démo</a> sur votre téléphone, puis touchez Scanner.</p>
+      </div>
+      <figure class="sheet shot shot--vid scan-vid" style="--r: 1deg">
+        <div class="scan-box">
+          <video muted loop playsinline preload="none" poster="video/tuto-scanner.jpg?v=1" width="600" height="1300" aria-label="Vidéo sans son, 16 secondes : l’équipe scanne l’étiquette d’un carton de seringues, valide 50 unités, puis scanne un carton de préservatifs."><source src="video/tuto-scanner.mp4?v=1" type="video/mp4"></video>
+        </div>
+        <figcaption><span>La vraie appli. L’étagère est dessinée, les données sont fictives.</span><button class="scan-btn" type="button">Lire</button></figcaption>
+      </figure>
     </div>
   </section>
 
@@ -322,5 +344,16 @@ document.querySelectorAll('[data-slot] img').forEach((i) => { if (i.complete && 
 <script>if(!matchMedia('(prefers-reduced-motion: reduce)').matches)document.addEventListener('pointerdown',(e)=>{const t=e.target.closest&&e.target.closest('a,button,summary,.tab');if(!t)return;const d=document.createElement('span');d.className='tapfx';d.style.left=e.clientX+'px';d.style.top=e.clientY+'px';document.body.appendChild(d);setTimeout(()=>d.remove(),500)},{passive:true});
 document.addEventListener('click',(e)=>{const m=document.querySelector('.nav-menu[open]');if(m&&(!m.contains(e.target)||e.target.closest('.nav-drop a')))m.open=false});
 document.addEventListener('keydown',(e)=>{if(e.key!=='Escape')return;const m=document.querySelector('.nav-menu[open]');if(m){m.open=false;m.querySelector('summary').focus()}});</script>
+<script>
+/* Vidéo du scanner : en boucle quand elle est à l'écran, avec un bouton pause ; à la demande si le téléphone limite les animations */
+(() => {
+  const v = document.querySelector('.scan-vid video'), b = document.querySelector('.scan-btn'); if (!v || !b) return;
+  let choix = matchMedia('(prefers-reduced-motion: reduce)').matches ? false : null;
+  const maj = () => { b.textContent = v.paused ? 'Lire' : 'Pause'; };
+  v.addEventListener('play', maj); v.addEventListener('pause', maj);
+  b.addEventListener('click', () => { if (v.paused) { choix = true; v.play().catch(() => {}); } else { choix = false; v.pause(); } });
+  if ('IntersectionObserver' in window) new IntersectionObserver(([e]) => { if (!e.isIntersecting) v.pause(); else if (choix !== false) v.play().catch(() => {}); }, { threshold: .35 }).observe(v);
+})();
+</script>
 </body>
 </html>
