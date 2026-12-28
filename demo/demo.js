@@ -9,9 +9,9 @@
   /* Deux CAARUD fictifs, pour essayer le passage de l'un à l'autre */
   const BASES = [{ ref: "nord", nom: "CAARUD Démo Nord" }, { ref: "sud", nom: "CAARUD Démo Sud" }];
   const base = BASES.some(b => b.ref === localStorage.getItem(BASE_KEY)) ? localStorage.getItem(BASE_KEY) : "nord";
-  const KEY = base === "nord" ? "stockaarud-demo-v7" : "stockaarud-demo-v7-" + base;
+  const KEY = base === "nord" ? "stockaarud-demo-v8" : "stockaarud-demo-v8-" + base;
   /* Les anciennes versions gardaient une copie complète de l'année par CAARUD (plus de 1 Mo chacune) : on les efface. */
-  try { Object.keys(localStorage).filter((k) => /^stockaarud-demo-v[0-6](-|$)/.test(k)).forEach((k) => localStorage.removeItem(k)); } catch (e) {}
+  try { Object.keys(localStorage).filter((k) => /^stockaarud-demo-v[0-7](-|$)/.test(k)).forEach((k) => localStorage.removeItem(k)); } catch (e) {}
   window.STK_NS = base === "nord" ? "stk:" : "stk@demo-" + base + ":";
   const store = new Map();
   const startOfDay = (t) => { const d = new Date(t); d.setHours(0, 0, 0, 0); return d.getTime(); };
@@ -41,6 +41,32 @@
     store.set("produits", new Map(Object.entries(seed.produits)));
     const mv = new Map();
     seed.mouvements.forEach((m, i) => mv.set("demo-" + i.toString(36), { lieu: "principal", ...m, t: m.t + shift, ...(m.peremption ? { peremption: shiftIso(m.peremption, shift) } : {}) }));
+    /* Trois stocks : le garage, l'armoire du local et le camion. Le garage remplit les deux autres une fois par semaine ; chaque activité prend dans le sien. */
+    if (cf.main && (cf.main.lieux || []).length === 1) {
+      cf.main.lieux = [...cf.main.lieux, { id: "armoire", nom: "Armoire local" }, { id: "camion", nom: "Camion" }];
+      const ou = {}; (cf.main.activites || []).forEach((a) => { ou[a.id] = /accueil|permanence/i.test(a.nom) ? "armoire" : /maraude/i.test(a.nom) ? "camion" : "principal"; });
+      cf.main.activites = (cf.main.activites || []).map((a) => ({ ...a, lieu: ou[a.id] }));
+      const fin = startOfDay(Date.now()), parP = new Map(); let nt = 0;
+      for (const m of mv.values()) { if (!parP.has(m.produit)) parP.set(m.produit, []); parP.get(m.produit).push(m); }
+      const tr = (t, produit, lieu, vers, qte) => { if (qte > 0) mv.set("tr-demo-" + (nt++).toString(36), { t, type: "transfert", produit, lieu, vers, qte }); };
+      for (const [pid, L] of parP) {
+        L.sort((a, b) => a.t - b.t); const q = { principal: 0, armoire: 0, camion: 0 }; let sem = null;
+        L.forEach((m, i) => {
+          const w = Math.floor((fin - DAY - m.t) / (7 * DAY));
+          if (w !== sem && m.type === "sortie") { sem = w; const av = { armoire: 0, camion: 0 }, ap = { armoire: 0, camion: 0 }, b = {};
+            for (let j = i; j < L.length && L[j].t < m.t + 28 * DAY; j++) if (L[j].type === "sortie" && ap[ou[L[j].activite]] !== undefined) ap[ou[L[j].activite]] += L[j].qte;
+            for (let j = i - 1; j >= 0 && L[j].t > m.t - 28 * DAY; j--) if (L[j].type === "sortie" && av[ou[L[j].activite]] !== undefined) av[ou[L[j].activite]] += L[j].qte;
+            for (const k in ap) b[k] = Math.max(ap[k], av[k]);
+            for (const k of ["armoire", "camion"]) { const n = Math.min(Math.max(0, Math.ceil(b[k] * 1) - q[k]), Math.max(0, Math.floor(q.principal * 0.5))); tr(m.t - 2, pid, "principal", k, n); q.principal -= n; q[k] += n; } }
+          if (m.type === "inventaire") { q.principal = m.qte; return; }
+          if (m.type !== "sortie") { q.principal += m.qte; return; }
+          const k = ou[m.activite] || "principal"; m.lieu = k;
+          for (const o of ["principal", "armoire", "camion"]) if (o !== k && q[k] < m.qte && q[o] > 0) { const n = Math.min(q[o], m.qte - q[k]); tr(m.t - 1, pid, o, k, n); q[o] -= n; q[k] += n; }
+          q[k] -= m.qte;
+        });
+      }
+      store.set("config", new Map(Object.entries(cf)));
+    }
     /* Passages d'exemple, avec le détail facultatif (genre, âge, quartier pour la maraude) */
     if (cf.main && ![...mv.values()].some((m) => m.type === "passage")) {
       const A = cf.main.activites || [], mar = (A.find((x) => /maraude/i.test(x.nom)) || {}).id;
@@ -165,6 +191,7 @@
   function banner() {
     const st = document.createElement("style");
     st.textContent = `#demoBar{position:relative;z-index:9999;display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:8px 14px;padding:calc(6px + env(safe-area-inset-top,0px)) 12px 6px;background:#14201d;color:#f2f5f3;font:600 14px/1.3 system-ui,sans-serif}
+body.scan-on #demoBar{visibility:hidden}
 #demoBar b{background:#f2b705;color:#14201d;padding:2px 8px;border-radius:4px}
 #demoBar .dm-seg{display:inline-flex;border:1px solid #f2f5f3;border-radius:6px;overflow:hidden}
 #demoBar button{font:inherit!important;border:0!important;background:transparent!important;color:#f2f5f3!important;padding:6px 10px!important;min-height:36px;cursor:pointer;box-shadow:none!important;border-radius:0!important}
