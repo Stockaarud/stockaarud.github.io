@@ -1058,6 +1058,8 @@ main img:not([src*="logo"]):not([src*="wordmark"]) { outline: 1px solid oklch(0 
 .story-rail button.fait { background: var(--color-ink); color: var(--color-paper-3); }
 .story-rail button[aria-current="step"] { background: var(--color-accent); color: var(--color-accent-ink); transform: scale(1.18); box-shadow: 2px 2px 0 var(--color-ink); }
 .story-rail button:hover { transform: scale(1.12); }
+.story-rail button { position: relative; }
+.story-rail button::after { content: ""; position: absolute; inset: -12px -6px; }
 .story-rail button:focus-visible { outline: 3px solid var(--color-focus); outline-offset: 2px; }
 @media (max-width: 899px) { .story-rail { gap: 8px; } .story-rail button { width: 26px; height: 26px; font-size: 12px; } }
 @media (prefers-reduced-motion: reduce) { .story-rail button, .story-rail::before { transition: none; } }
@@ -1106,7 +1108,7 @@ body { background: var(--color-paper-3); }
 .penbox { padding: 0; }
 .story { --stage-bg: var(--color-paper-3); }
 .story .story-stage { box-shadow: none; }
-.js .beat-in { opacity: .5; }
+.js .beat-in { opacity: .72; }
 .beat { min-height: 48vh; }
 .beat h3 { max-width: 18ch; font-size: clamp(1.9rem, 1.4vw + 1.2rem, 2.7rem); line-height: 1; }
 .beat-n { font-size: clamp(2.2rem, 1.6vw + 1.2rem, 3rem); }
